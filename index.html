@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pergi</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Crimson+Text&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+
+      background:
+        linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)),
+        url('bg.jpg') center center / cover no-repeat fixed;
+
+      font-family: 'Crimson Text', serif;
+      color: #2a2a2a;
+    }
+
+    .wrapper {
+      max-width: 720px;
+      margin: auto;
+      padding: 80px 28px 120px;
+      animation: fade 2s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 2;
+      text-align: justify;
+      margin-bottom: 28px;
+    }
+
+    .note {
+      margin-top: 60px;
+      font-size: 13px;
+      text-align: center;
+      opacity: 0.6;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik -->
+  <audio id="music" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="wrapper">
+    <h1>Pergi</h1>
+
+    <p>
+      Aku tidak pergi. Aku hanya belajar untuk mencintaimu dalam hening,
+      di luar jangkauanmu, di tempat di mana kenyataan tak bisa mencelakaiku.
+      Aku masih di sini, menjahit harapan yang sobek, menghafal caramu tertawa,
+      menyulam hari-hari dengan imaji tentangmu, tentang kita,
+      yang tak pernah benar-benar ada.
+    </p>
+
+    <p>
+      Kau tak tahu, dan aku tak berharap kau tahu.
+      Karena cinta yang tulus, barangkali,
+      justru hidup paling lama dalam ketidakberdayaannya.
+    </p>
+
+    <div class="note">
+      sentuh layar untuk memulai lagu
+    </div>
+  </div>
+
+  <script>
+    const music = document.getElementById('music');
+
+    function startMusic() {
+      music.play();
+      document.removeEventListener('click', startMusic);
+      document.removeEventListener('scroll', startMusic);
+    }
+
+    document.addEventListener('click', startMusic);
+    document.addEventListener('scroll', startMusic);
+  </script>
+
+</body>
+</html>
